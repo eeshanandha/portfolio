@@ -8,40 +8,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy:    #15222b;
-    --navy2:   #1c2e3a;
-    --navy3:   #243545;
-    --blue:    #5e8bb4;
-    --blue-lt: #87aecb;
-    --blue-dk: #3d6a90;
-    --blue-dim: rgba(94,139,180,0.12);
-    --blue-border: rgba(94,139,180,0.28);
-    --white:   #ffffff;
-    --off-white: #f4f7fa;
-    --text:    #ffffff;
-    --text-dim: rgba(255,255,255,0.58);
-    --text-dimmer: rgba(255,255,255,0.22);
-    --border:  rgba(94,139,180,0.18);
-    --border-lt: rgba(255,255,255,0.08);
+    --ink:       #f0ebd8;
+    --ink2:      #e4ddc8;
+    --ink3:      #d8d0b8;
+    --steel:     #3e5c76;
+    --steel2:    #2d4a62;
+    --blue:      #748cab;
+    --blue-lt:   #3e5c76;
+    --sand:      #0d1321;
+    --sand2:     #1a2438;
+    --sand-dim:  rgba(13,19,33,0.62);
+    --sand-dimmer: rgba(13,19,33,0.32);
+    --blue-dim:  rgba(62,92,118,0.1);
+    --blue-border: rgba(62,92,118,0.3);
+    --border:    rgba(62,92,118,0.2);
+    --border-lt: rgba(13,19,33,0.1);
+    --white:     #ffffff;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { font-family:'Outfit',sans-serif; background:var(--navy); color:var(--text); overflow-x:hidden; }
+  body { font-family:'Outfit',sans-serif; background:var(--ink); color:var(--sand); overflow-x:hidden; }
 
   /* NAV */
   nav {
     position:fixed; top:0; left:0; right:0; z-index:100;
     display:flex; justify-content:space-between; align-items:center;
     padding:1.3rem 5rem;
-    background:rgba(21,34,43,0.94);
+    background:rgba(240,235,216,0.95);
     backdrop-filter:blur(20px);
     border-bottom:1px solid var(--border);
   }
-  .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-style:italic; color:var(--white); letter-spacing:0.04em; }
-  .nav-logo span { color:var(--blue); }
+  .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-style:italic; color:var(--sand); letter-spacing:0.04em; }
+  .nav-logo span { color:var(--steel); }
   .nav-links { display:flex; gap:2.5rem; list-style:none; }
-  .nav-links a { font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-dim); text-decoration:none; transition:color 0.25s; font-weight:500; }
-  .nav-links a:hover { color:var(--blue-lt); }
+  .nav-links a { font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--sand-dim); text-decoration:none; transition:color 0.25s; font-weight:500; }
+  .nav-links a:hover { color:var(--sand); }
 
   /* HERO */
   .hero {
@@ -51,18 +52,12 @@
     padding:9rem 5rem 5rem;
     gap:5rem;
     position:relative; overflow:hidden;
-    background: linear-gradient(135deg, var(--navy) 60%, var(--navy2) 100%);
+    background:linear-gradient(135deg, var(--ink) 60%, var(--ink2) 100%);
   }
   .hero::before {
     content:''; position:absolute; top:-80px; right:-80px;
     width:520px; height:520px; border-radius:50%;
-    background:radial-gradient(circle, rgba(94,139,180,0.13) 0%, transparent 70%);
-    pointer-events:none;
-  }
-  .hero::after {
-    content:''; position:absolute; bottom:-60px; left:30%;
-    width:300px; height:300px; border-radius:50%;
-    background:radial-gradient(circle, rgba(94,139,180,0.07) 0%, transparent 70%);
+    background:radial-gradient(circle, rgba(62,92,118,0.06) 0%, transparent 70%);
     pointer-events:none;
   }
   .hero-eyebrow {
@@ -71,25 +66,25 @@
     display:flex; align-items:center; gap:1rem;
     animation:fadeUp 0.7s ease both;
   }
-  .hero-eyebrow::before { content:''; display:inline-block; width:2.5rem; height:1px; background:var(--blue); }
+  .hero-eyebrow::before { content:''; display:inline-block; width:2.5rem; height:1px; background:var(--steel); }
   h1 {
     font-family:'Cormorant Garamond',serif;
     font-size:clamp(3.8rem,5.5vw,6rem);
     font-weight:300; line-height:1.0;
-    color:var(--white);
+    color:var(--sand);
     margin-bottom:1.8rem;
     animation:fadeUp 0.7s 0.1s ease both;
   }
-  h1 em { font-style:italic; color:var(--blue-lt); }
+  h1 em { font-style:italic; color:var(--steel); }
   .hero-bio {
     font-size:0.97rem; line-height:1.9;
-    color:var(--text-dim); max-width:420px;
+    color:var(--sand-dim); max-width:440px;
     margin-bottom:2.8rem; font-weight:300;
     animation:fadeUp 0.7s 0.2s ease both;
   }
   .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.7s 0.3s ease both; }
   .btn-primary {
-    background:var(--blue); color:var(--white);
+    background:var(--steel); color:var(--ink);
     padding:0.9rem 2.2rem; font-size:0.7rem;
     letter-spacing:0.14em; text-transform:uppercase;
     text-decoration:none; font-weight:600;
@@ -97,16 +92,16 @@
     transition:background 0.25s, transform 0.2s;
     display:inline-block;
   }
-  .btn-primary:hover { background:var(--blue-dk); transform:translateY(-2px); }
+  .btn-primary:hover { background:var(--steel2); transform:translateY(-2px); }
   .btn-outline {
-    border:1px solid rgba(94,139,180,0.5); color:var(--blue-lt);
+    border:1px solid rgba(62,92,118,0.4); color:var(--steel);
     padding:0.9rem 2.2rem; font-size:0.7rem;
     letter-spacing:0.14em; text-transform:uppercase;
     text-decoration:none; font-weight:500;
     border-radius:40px;
     transition:all 0.25s; display:inline-block;
   }
-  .btn-outline:hover { background:var(--blue); color:var(--white); border-color:var(--blue); transform:translateY(-2px); }
+  .btn-outline:hover { background:var(--steel); color:var(--ink); border-color:var(--steel); transform:translateY(-2px); }
 
   .hero-right {
     border-left:1px solid var(--border); padding-left:5rem;
@@ -115,41 +110,41 @@
   }
   .stat-block { padding:2.2rem 0; border-bottom:1px solid var(--border-lt); }
   .stat-block:last-child { border-bottom:none; }
-  .stat-num { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--blue-lt); line-height:1; margin-bottom:0.35rem; }
-  .stat-label { font-size:0.7rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--text-dim); font-weight:400; }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--steel); line-height:1; margin-bottom:0.35rem; }
+  .stat-label { font-size:0.7rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--sand-dim); font-weight:400; }
 
   /* SECTION */
   section { padding:8rem 5rem; }
   .section-label {
     font-size:0.65rem; letter-spacing:0.22em; text-transform:uppercase;
-    color:var(--blue-lt); margin-bottom:0.8rem;
+    color:var(--steel); margin-bottom:0.8rem;
     display:flex; align-items:center; gap:0.9rem;
   }
-  .section-label::before { content:''; display:inline-block; width:2rem; height:1px; background:var(--blue); }
-  h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,3.8vw,3.4rem); font-weight:300; line-height:1.05; margin-bottom:1rem; color:var(--white); }
-  h2 em { font-style:italic; color:var(--blue-lt); }
+  .section-label::before { content:''; display:inline-block; width:2rem; height:1px; background:var(--steel); }
+  h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,3.8vw,3.4rem); font-weight:300; line-height:1.05; margin-bottom:1rem; color:var(--sand); }
+  h2 em { font-style:italic; color:var(--steel); }
 
   /* TOOLS STRIP */
   .tools-strip {
-    background:var(--navy2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:var(--ink2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
     padding:2rem 5rem;
     display:flex; align-items:flex-start; gap:3rem; flex-wrap:wrap;
   }
-  .tools-strip-label { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-dimmer); white-space:nowrap; flex-shrink:0; padding-top:0.15rem; }
+  .tools-strip-label { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--sand-dimmer); white-space:nowrap; flex-shrink:0; padding-top:0.15rem; }
   .tools-categories { display:flex; gap:3rem; flex-wrap:wrap; flex:1; }
   .tools-group { display:flex; flex-direction:column; gap:0.4rem; }
-  .tools-group-label { font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--blue-lt); font-weight:600; margin-bottom:0.3rem; }
+  .tools-group-label { font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--steel); font-weight:600; margin-bottom:0.3rem; }
   .tools-group-items { display:flex; flex-wrap:wrap; gap:0.5rem; }
   .tool-item {
-    font-size:0.72rem; color:var(--text-dim); font-weight:400;
-    background:rgba(94,139,180,0.08); border:1px solid var(--border);
+    font-size:0.72rem; color:var(--sand-dim); font-weight:400;
+    background:rgba(62,92,118,0.08); border:1px solid var(--border);
     padding:0.25rem 0.75rem; border-radius:20px; white-space:nowrap;
   }
 
   /* EXPERIENCE */
-  .experience { background:var(--navy); }
+  .experience { background:var(--ink); }
   .exp-header { display:grid; grid-template-columns:1fr 1fr; gap:5rem; margin-bottom:5rem; align-items:end; }
-  .exp-subtext { font-size:0.9rem; color:var(--text-dim); line-height:1.85; font-weight:300; }
+  .exp-subtext { font-size:0.9rem; color:var(--sand-dim); line-height:1.85; font-weight:300; }
   .exp-list { display:flex; flex-direction:column; }
   .exp-item {
     display:grid; grid-template-columns:210px 1fr;
@@ -157,95 +152,95 @@
     border-top:1px solid var(--border-lt);
   }
   .exp-item:last-child { border-bottom:1px solid var(--border-lt); }
-  .exp-handle { font-size:0.65rem; letter-spacing:0.16em; color:var(--blue-lt); text-transform:uppercase; margin-bottom:0.4rem; font-weight:500; }
-  .exp-org { font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:var(--white); font-weight:300; line-height:1.2; }
-  .exp-content h4 { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; margin-bottom:0.6rem; line-height:1.2; color:var(--white); }
-  .exp-content p { font-size:0.85rem; line-height:1.85; color:var(--text-dim); font-weight:300; margin-bottom:1.1rem; }
+  .exp-handle { font-size:0.65rem; letter-spacing:0.16em; color:var(--steel); text-transform:uppercase; margin-bottom:0.4rem; font-weight:500; }
+  .exp-org { font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:var(--sand); font-weight:300; line-height:1.2; }
+  .exp-content h4 { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; margin-bottom:0.6rem; line-height:1.2; color:var(--sand); }
+  .exp-content p { font-size:0.85rem; line-height:1.85; color:var(--sand-dim); font-weight:300; margin-bottom:1.1rem; }
   .exp-stat {
     display:inline-flex; align-items:center;
     background:var(--blue-dim); border:1px solid var(--blue-border);
     padding:0.35rem 1rem; margin-bottom:1.1rem; margin-right:0.5rem;
-    font-size:0.72rem; color:var(--blue-lt); letter-spacing:0.06em;
+    font-size:0.72rem; color:var(--steel); letter-spacing:0.06em;
     border-radius:4px; font-weight:500;
   }
   .exp-tags { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.2rem; }
   .tag {
     font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase;
-    border:1px solid var(--border); color:var(--text-dim);
+    border:1px solid var(--border); color:var(--sand-dim);
     padding:0.26rem 0.8rem; font-weight:500; border-radius:20px;
     transition:border-color 0.2s, color 0.2s, background 0.2s;
   }
-  .exp-item:hover .tag { border-color:var(--blue-border); color:var(--blue-lt); background:var(--blue-dim); }
+  .exp-item:hover .tag { border-color:var(--blue-border); color:var(--steel); background:var(--blue-dim); }
 
   /* LINKS */
   .exp-links { display:flex; flex-direction:column; gap:0.9rem; }
-  .exp-links-label { font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-dimmer); font-weight:600; margin-bottom:0.2rem; }
+  .exp-links-label { font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--sand-dimmer); font-weight:600; margin-bottom:0.2rem; }
   .account-links { display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.6rem; }
   .account-link {
     display:inline-flex; align-items:center; gap:0.45rem;
-    font-size:0.72rem; color:var(--blue-lt); font-weight:500;
+    font-size:0.72rem; color:var(--steel); font-weight:500;
     background:var(--blue-dim); border:1px solid var(--blue-border);
     padding:0.35rem 0.9rem; border-radius:20px;
     text-decoration:none; transition:background 0.2s, color 0.2s;
   }
-  .account-link:hover { background:var(--blue); color:var(--white); border-color:var(--blue); }
+  .account-link:hover { background:var(--steel); color:var(--ink); border-color:var(--steel); }
   .account-link svg { width:13px; height:13px; flex-shrink:0; }
   .sample-links { display:flex; flex-direction:column; gap:0.45rem; }
   .sample-link {
     display:inline-flex; align-items:center; gap:0.5rem;
-    font-size:0.78rem; color:var(--blue-lt);
+    font-size:0.78rem; color:var(--steel);
     text-decoration:none; font-weight:400;
     transition:color 0.2s; width:fit-content;
   }
-  .sample-link:hover { color:var(--white); }
+  .sample-link:hover { color:var(--sand); }
   .sample-link::before { content:'↗'; font-size:0.7rem; opacity:0.5; }
 
   /* SERVICES */
-  .services { background:var(--navy2); }
+  .services { background:var(--ink2); }
   .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:4rem; }
   .service-card {
-    background:var(--navy3); padding:3rem 2.5rem; border-radius:16px;
+    background:var(--ink3); padding:3rem 2.5rem; border-radius:16px;
     border:1px solid var(--border);
     transition:border-color 0.3s, box-shadow 0.3s, transform 0.3s;
     position:relative; overflow:hidden;
   }
   .service-card::after {
     content:''; position:absolute; top:0; left:0; right:0; height:3px;
-    background:linear-gradient(90deg, var(--blue-lt), var(--blue));
+    background:linear-gradient(90deg, var(--blue), var(--steel));
     transform:scaleX(0); transform-origin:left; transition:transform 0.4s ease;
   }
-  .service-card:hover { border-color:var(--blue-border); box-shadow:0 12px 40px rgba(94,139,180,0.12); transform:translateY(-3px); }
+  .service-card:hover { border-color:var(--blue-border); box-shadow:0 12px 40px rgba(62,92,118,0.1); transform:translateY(-3px); }
   .service-card:hover::after { transform:scaleX(1); }
-  .service-num { font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:300; color:rgba(94,139,180,0.18); line-height:1; margin-bottom:1.5rem; }
-  .service-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; color:var(--white); margin-bottom:0.9rem; line-height:1.2; }
-  .service-card p { font-size:0.85rem; line-height:1.82; color:var(--text-dim); font-weight:300; }
+  .service-num { font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:300; color:rgba(62,92,118,0.18); line-height:1; margin-bottom:1.5rem; }
+  .service-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; color:var(--sand); margin-bottom:0.9rem; line-height:1.2; }
+  .service-card p { font-size:0.85rem; line-height:1.82; color:var(--sand-dim); font-weight:300; }
 
   /* CONTACT */
   .contact {
-    background:var(--white); padding:8rem 5rem;
+    background:#0d1321; padding:8rem 5rem;
     display:grid; grid-template-columns:1fr 1fr; gap:8rem; align-items:center;
   }
-  .contact .section-label { color:var(--blue); }
-  .contact .section-label::before { background:var(--blue); }
-  .contact h2 { color:var(--navy); }
-  .contact h2 em { color:var(--blue); }
-  .contact-tagline { font-size:0.9rem; color:#6B7A85; line-height:1.85; font-weight:300; margin-bottom:2.5rem; }
-  .btn-navy {
-    background:var(--navy); color:var(--white);
+  .contact .section-label { color:#96a9bc; }
+  .contact .section-label::before { background:#748cab; }
+  .contact h2 { color:#f0ebd8; }
+  .contact h2 em { color:#96a9bc; font-style:italic; }
+  .contact-tagline { font-size:0.9rem; color:rgba(240,235,216,0.58); line-height:1.85; font-weight:300; margin-bottom:2.5rem; }
+  .btn-ink {
+    background:#3e5c76; color:#f0ebd8;
     padding:0.9rem 2.2rem; font-size:0.7rem;
     letter-spacing:0.14em; text-transform:uppercase;
     text-decoration:none; font-weight:600; border-radius:40px;
     display:inline-block; transition:background 0.25s, transform 0.2s;
   }
-  .btn-navy:hover { background:var(--navy2); transform:translateY(-2px); }
-  .contact-right { border-left:1px solid rgba(21,34,43,0.12); padding-left:4rem; display:flex; flex-direction:column; }
-  .contact-item { padding:1.8rem 0; border-bottom:1px solid rgba(21,34,43,0.08); display:flex; flex-direction:column; gap:0.4rem; }
-  .contact-item:first-child { border-top:1px solid rgba(21,34,43,0.08); }
-  .ci-label { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue); font-weight:600; }
-  .contact-item a { font-size:0.95rem; color:var(--navy); text-decoration:none; font-weight:300; transition:color 0.2s; }
-  .contact-item a:hover { color:var(--blue); }
+  .btn-ink:hover { background:#2d4a62; transform:translateY(-2px); }
+  .contact-right { border-left:1px solid rgba(240,235,216,0.1); padding-left:4rem; display:flex; flex-direction:column; }
+  .contact-item { padding:1.8rem 0; border-bottom:1px solid rgba(240,235,216,0.08); display:flex; flex-direction:column; gap:0.4rem; }
+  .contact-item:first-child { border-top:1px solid rgba(240,235,216,0.08); }
+  .ci-label { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:#748cab; font-weight:600; }
+  .contact-item a { font-size:0.95rem; color:#f0ebd8; text-decoration:none; font-weight:300; transition:color 0.2s; }
+  .contact-item a:hover { color:#748cab; }
 
-  footer { background:var(--navy); border-top:1px solid var(--border); text-align:center; padding:1.6rem; font-size:0.64rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-dim); }
+  footer { background:#0d1321; border-top:1px solid rgba(116,140,171,0.18); text-align:center; padding:1.6rem; font-size:0.64rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(240,235,216,0.45); }
 
   /* ANIMATIONS */
   @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
@@ -283,19 +278,19 @@
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-left">
-    <div class="hero-eyebrow">Brand & Communications</div>
+    <div class="hero-eyebrow">Marketing & Brand Communications</div>
     <h1><em>Eesha</em><br>Nandha</h1>
-    <p class="hero-bio">Marketing & Operations student at UBC Sauder. I build brand content, manage social campaigns, design communications assets, and execute events — creating things that look good and work even better.</p>
+    <p class="hero-bio">Cross-functional business student with experience across government, non-profit, sports, retail, and agency environments. I take ownership of projects, build partnerships, and connect strategy with execution — across industries and in front of different stakeholders.</p>
     <div class="hero-cta">
       <a href="#experience" class="btn-primary">View My Work</a>
       <a href="#contact" class="btn-outline">Get In Touch</a>
     </div>
   </div>
   <div class="hero-right">
+    <div class="stat-block"><div class="stat-num">1M+</div><div class="stat-label">Combined Followers — Bud Light & NFL Canada</div></div>
+    <div class="stat-block"><div class="stat-num">$20K+</div><div class="stat-label">Partnership Contracts — UBC Men's Hockey</div></div>
     <div class="stat-block"><div class="stat-num">2.5M+</div><div class="stat-label">Engagements — TransLink</div></div>
-    <div class="stat-block"><div class="stat-num">240K+</div><div class="stat-label">Views — Alpha Phi UBC</div></div>
-    <div class="stat-block"><div class="stat-num">10K</div><div class="stat-label">Follower Growth — TransLink</div></div>
-    <div class="stat-block"><div class="stat-num">30%</div><div class="stat-label">Engagement Lift — Alpha Phi</div></div>
+    <div class="stat-block"><div class="stat-num">$11B+</div><div class="stat-label">Project Portfolio Supported — Axiom Builders</div></div>
   </div>
 </section>
 
@@ -312,19 +307,19 @@
     <div class="tools-group">
       <div class="tools-group-label">Design & Productivity</div>
       <div class="tools-group-items">
-        <span class="tool-item">Canva</span><span class="tool-item">Figma</span><span class="tool-item">MS Word</span><span class="tool-item">MS PowerPoint</span><span class="tool-item">MS Excel</span><span class="tool-item">Google Workspace</span>
+        <span class="tool-item">Canva</span><span class="tool-item">Figma</span><span class="tool-item">MS 365</span><span class="tool-item">Google Workspace</span><span class="tool-item">SharePoint</span><span class="tool-item">CapCut</span>
       </div>
     </div>
     <div class="tools-group">
       <div class="tools-group-label">Social & Content</div>
       <div class="tools-group-items">
-        <span class="tool-item">Instagram</span><span class="tool-item">TikTok</span><span class="tool-item">LinkedIn</span><span class="tool-item">YouTube</span><span class="tool-item">Later</span><span class="tool-item">Content Calendars</span>
+        <span class="tool-item">Instagram</span><span class="tool-item">TikTok</span><span class="tool-item">LinkedIn</span><span class="tool-item">YouTube</span><span class="tool-item">Later</span><span class="tool-item">ActiveCampaign</span>
       </div>
     </div>
     <div class="tools-group">
       <div class="tools-group-label">Strategy & Comms</div>
       <div class="tools-group-items">
-        <span class="tool-item">Brand Guidelines</span><span class="tool-item">Internal Comms</span><span class="tool-item">Copywriting</span><span class="tool-item">Event Materials</span><span class="tool-item">Award Submissions</span>
+        <span class="tool-item">Brand Guidelines</span><span class="tool-item">Internal Comms</span><span class="tool-item">Copywriting</span><span class="tool-item">Media Planning</span><span class="tool-item">Proposal Writing</span><span class="tool-item">Brand Audits</span>
       </div>
     </div>
   </div>
@@ -335,24 +330,81 @@
   <div class="exp-header reveal">
     <div>
       <div class="section-label">Experience</div>
-      <h2>Selected work &<br><em>real results</em></h2>
+      <h2><em>Selected</em> work</h2>
     </div>
-    <p class="exp-subtext">Four organizations. Real audiences. Measurable outcomes — across public transit, non-profit, fashion, and student brand communications.</p>
+    <p class="exp-subtext">Measurable outcomes across consumer goods, real estate development, public transit, sports, and student brand communications.</p>
   </div>
   <div class="exp-list">
+
+    <!-- BUD LIGHT -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-handle">Salt XC</div>
+        <div class="exp-org">Bud Light</div>
+      </div>
+      <div class="exp-content">
+        <h4>Brand Activation Manager</h4>
+        <div><span class="exp-stat">1M+ combined followers</span></div>
+        <div class="exp-tags">
+          <span class="tag">Brand Activation</span><span class="tag">Event Marketing</span><span class="tag">Content Development</span><span class="tag">Consumer Engagement</span><span class="tag">Partnerships</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UBC MEN'S HOCKEY -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-handle">UBC Athletics</div>
+        <div class="exp-org">UBC Men's Hockey</div>
+      </div>
+      <div class="exp-content">
+        <h4>Marketing & Partnerships Intern</h4>
+        <div><span class="exp-stat">$20K+ contracts secured</span><span class="exp-stat">$63K+ revenue targeted</span></div>
+        <div class="exp-tags">
+          <span class="tag">Partnerships</span><span class="tag">Sponsorship</span><span class="tag">Outreach</span><span class="tag">Brand Calendar</span><span class="tag">Stakeholder Management</span><span class="tag">Sports Marketing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AXIOM -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-handle">@axiombuildersinc</div>
+        <div class="exp-org">Brand & Marketing Intern</div>
+      </div>
+      <div class="exp-content">
+        <h4>Axiom Builders</h4>
+        <div><span class="exp-stat">$11B+ portfolio supported</span><span class="exp-stat">500+ employees reached</span></div>
+        <div class="exp-tags">
+          <span class="tag">Brand Identity</span><span class="tag">Internal Comms</span><span class="tag">Proposal Writing</span><span class="tag">Brand Audit</span><span class="tag">Templates</span><span class="tag">Adobe CC</span><span class="tag">SharePoint</span>
+        </div>
+        <div class="exp-links">
+          <div class="exp-links-label">Accounts Managed</div>
+          <div class="account-links">
+            <a href="https://www.linkedin.com/company/axiombuilders/posts/?feedView=all" target="_blank" class="account-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              Axiom Builders
+            </a>
+            <a href="https://www.instagram.com/axiombuildersinc/?hl=en" target="_blank" class="account-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              @axiombuildersinc
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- TRANSLINK -->
     <div class="exp-item reveal">
       <div class="exp-meta">
         <div class="exp-handle">@translink</div>
-        <div class="exp-org">TransLink</div>
+        <div class="exp-org">Social Media & Digital Content Intern</div>
       </div>
       <div class="exp-content">
-        <h4>Content Creator — Social & Digital</h4>
+        <h4>TransLink</h4>
         <div><span class="exp-stat">2.5M+ engagements</span><span class="exp-stat">10K follower growth</span></div>
-        <p>Produced short-form video and photo content for Metro Vancouver's transit authority across Instagram and TikTok. Managed content calendar, scripted and filmed summer ridership campaigns, and created event content for a SkyTrain launch. Consistently hit engagement benchmarks on an account with 56.5K+ followers.</p>
         <div class="exp-tags">
-          <span class="tag">Content Calendar</span><span class="tag">Short-Form Video</span><span class="tag">TikTok</span><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">Event Content</span><span class="tag">Copywriting</span>
+          <span class="tag">Content Calendar</span><span class="tag">Short-Form Video</span><span class="tag">TikTok</span><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">Campaign Analytics</span><span class="tag">Event Content</span>
         </div>
         <div class="exp-links">
           <div class="exp-links-label">Accounts Managed</div>
@@ -381,31 +433,15 @@
       </div>
     </div>
 
-    <!-- SEVA -->
-    <div class="exp-item reveal">
-      <div class="exp-meta">
-        <div class="exp-handle">Seva Foundation</div>
-        <div class="exp-org">Seva Foundation</div>
-      </div>
-      <div class="exp-content">
-        <h4>Brand & Communications — Brand Kit Revamp</h4>
-        <p>Led a full brand kit revamp — aligning internal and external communications across channels. Designed templates, updated brand guidelines, and produced event materials. Ensured consistency across all touchpoints from donor-facing assets to internal announcements.</p>
-        <div class="exp-tags">
-          <span class="tag">Brand Guidelines</span><span class="tag">Internal Comms</span><span class="tag">Templates</span><span class="tag">Event Materials</span><span class="tag">InDesign</span><span class="tag">Canva</span>
-        </div>
-      </div>
-    </div>
-
     <!-- ALPHA PHI -->
     <div class="exp-item reveal">
       <div class="exp-meta">
         <div class="exp-handle">@alphaphiubc</div>
-        <div class="exp-org">Alpha Phi UBC</div>
+        <div class="exp-org">Director of Partnerships & Social Media</div>
       </div>
       <div class="exp-content">
-        <h4>Brand & Content Lead — Social Media</h4>
+        <h4>Alpha Phi UBC</h4>
         <div><span class="exp-stat">240K+ views</span><span class="exp-stat">+30% engagement</span></div>
-        <p>Grew chapter presence through a structured content calendar, photography direction, and video production. Built partnership assets and managed recruitment content strategy — achieving a 30% engagement lift and 240K+ organic views across platforms.</p>
         <div class="exp-tags">
           <span class="tag">Content Calendar</span><span class="tag">Photography</span><span class="tag">Videography</span><span class="tag">Partnership Assets</span><span class="tag">Recruitment</span><span class="tag">Branding</span>
         </div>
@@ -429,11 +465,10 @@
     <div class="exp-item reveal">
       <div class="exp-meta">
         <div class="exp-handle">@cusfashionretail</div>
-        <div class="exp-org">CUS Fashion & Retail</div>
+        <div class="exp-org">VP Corporate Relations & Logistics</div>
       </div>
       <div class="exp-content">
-        <h4>Social, Brand & Events Coordinator</h4>
-        <p>Designed graphics and templates for club communications. Managed brand collaborations with lululemon, Aritzia, Arc'teryx, and L'Oréal. Co-produced Industry Night — a flagship event with 100+ attendees — and coordinated all event signage and promotional materials.</p>
+        <h4>CUS Fashion & Retail</h4>
         <div class="exp-tags">
           <span class="tag">Graphic Design</span><span class="tag">Brand Collabs</span><span class="tag">Event Signage</span><span class="tag">Templates</span><span class="tag">Canva</span><span class="tag">Event Execution</span>
         </div>
@@ -456,23 +491,23 @@
 <section class="services" id="services">
   <div class="reveal">
     <div class="section-label">Expertise</div>
-    <h2>What I do<br><em>exceptionally well</em></h2>
+    <h2>What I do <em>well</em></h2>
   </div>
   <div class="services-grid">
     <div class="service-card reveal">
       <div class="service-num">01</div>
-      <h3>Social Media & Content</h3>
-      <p>Content calendars, short-form video scripting and production, brand voice development, and platform strategy across Instagram, TikTok, LinkedIn, and YouTube.</p>
+      <h3>Strategy & Business Development</h3>
+      <p>Cross-functional project ownership, stakeholder management, partnership building, and translating business objectives into executable plans across industries.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-num">02</div>
-      <h3>Brand & Design</h3>
-      <p>Brand kit development, graphic templates, internal and external communications, event signage, and proposals — built in Adobe CC, Canva, and MS Office.</p>
+      <h3>Marketing & Brand Management</h3>
+      <p>Campaign development, brand identity, content strategy, and integrated communications — from brief to execution across digital, experiential, and print channels.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-num">03</div>
-      <h3>Events & Communications</h3>
-      <p>End-to-end event coordination, internal memos and announcements, award submissions, and cross-channel brand consistency for audiences of 100+.</p>
+      <h3>Design & Production</h3>
+      <p>Brand kit development, graphic templates, event signage, internal communications, and visual assets — built in Adobe CC, Canva, and MS Office.</p>
     </div>
   </div>
 </section>
@@ -482,8 +517,8 @@
   <div class="contact-left reveal">
     <div class="section-label">Get In Touch</div>
     <h2>Let's connect &<br><em>collaborate</em></h2>
-    <p class="contact-tagline">UBC Sauder student available for internships, co-ops, and brand communications roles in Vancouver.</p>
-    <a href="mailto:eeshanandha@gmail.com" class="btn-navy">Send a Message</a>
+    <p class="contact-tagline">UBC Sauder BCom student graduating April 2027, open to full-time opportunities in marketing and brand communications.</p>
+    <a href="mailto:eeshanandha@gmail.com" class="btn-ink">Send a Message</a>
   </div>
   <div class="contact-right reveal">
     <div class="contact-item"><span class="ci-label">Phone</span><a href="tel:6047261264">(604) 726-1264</a></div>
@@ -493,7 +528,7 @@
   </div>
 </section>
 
-<footer>© 2025 Eesha Nandha &nbsp;·&nbsp; Brand & Communications &nbsp;·&nbsp; Vancouver, BC</footer>
+<footer>© 2025 Eesha Nandha &nbsp;·&nbsp; Marketing & Brand Communications &nbsp;·&nbsp; Vancouver, BC</footer>
 
 <script>
   const reveals = document.querySelectorAll('.reveal');
